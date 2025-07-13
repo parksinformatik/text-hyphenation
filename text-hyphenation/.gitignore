@@ -1,0 +1,34 @@
+# Eclipse-spezifisch
+*.pydevproject
+.project
+.classpath
+.settings/
+.metadata/
+bin/
+
+# Maven
+target/
+log/
+*.log
+*.tmp
+
+# IntelliJ IDEA (falls jemand es nutzt)
+.idea/
+*.iml
+*.iws
+out/
+
+# Betriebssysteme
+.DS_Store
+Thumbs.db
+
+# Java generierte Dateien
+*.class
+*.jar
+*.war
+*.ear
+
+# Sonstiges
+logs/
+*.swp
+*.bak
