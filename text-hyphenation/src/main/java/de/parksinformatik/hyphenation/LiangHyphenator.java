@@ -34,24 +34,26 @@ public class LiangHyphenator {
 	 *             if file cannot be read
 	 */
 	public void loadDictionary(String dicFile) throws IOException {
+
+		// First pass: determine format
+		boolean isTexFormat = false;
+		try (BufferedReader reader = new BufferedReader(new FileReader(dicFile))) {
+			String line;
+			while ((line = reader.readLine()) != null) {
+				if (line.contains("\\patterns{") || line.contains("\\hyphenation{")) {
+					isTexFormat = true;
+					break;
+				}
+			}
+		}
+
+		System.out.println("Detected format: " + (isTexFormat ? "TeX" : "LibreOffice"));
+
+		// Second pass: process the file
 		try (BufferedReader reader = new BufferedReader(new FileReader(dicFile))) {
 			String line;
 			boolean inPatterns = false;
 			boolean inExceptions = false;
-			boolean isTexFormat = false;
-
-			// TODO Format erkennen
-			// First pass: determine format
-			// reader.mark(100000); // Mark position to reset
-			// while ((line = reader.readLine()) != null) {
-			// if (line.contains("\\patterns{") || line.contains("\\hyphenation{")) {
-			// isTexFormat = true;
-			// break;
-			// }
-			// }
-			// reader.reset(); // Reset to beginning
-
-			System.out.println("Detected format: " + (isTexFormat ? "TeX" : "LibreOffice"));
 
 			while ((line = reader.readLine()) != null) {
 				line = line.trim();
