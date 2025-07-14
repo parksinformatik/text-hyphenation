@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	
+	<property scope="context" name="Environment" value="Lokal" />
+	<property scope="context" name="Host" value="localhost" />
+	
+    <appender name="console-appender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} [%thread] %-5level %logger{40} --- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="tech-log-appender" class="ch.qos.logback.core.ConsoleAppender">
+	    <encoder>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %X{Domain} [%thread] %-5level %X{Logger} --- %X{Component}: %msg%n</pattern>
+        </encoder>
+    </appender>
+  	
+    <appender name="perf-log-appender" class="ch.qos.logback.core.ConsoleAppender">
+	    <encoder>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %X{Domain} [%thread] %-5level %X{Logger} --- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+	<logger name="tech-log" level="info" additivity="false">
+		<appender-ref ref="console-appender"/>
+        <appender-ref ref="tech-log-appender"/>
+    </logger>
+
+	<logger name="perf-log" level="info" additivity="false">
+        <appender-ref ref="perf-log-appender"/>
+    </logger>
+
+    <root level="debug">
+        <appender-ref ref="console-appender" />
+    </root>
+
+</configuration>
