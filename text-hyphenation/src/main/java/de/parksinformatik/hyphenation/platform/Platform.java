@@ -47,10 +47,21 @@ public abstract class Platform {
 		return thePlatform;
 	}
 
+	/**
+	 * Plattformbereich: LibreOffice.
+	 */
 	public static abstract class LibreOffice {
 
+		/** Unterstützte Gebietsschemata für die Silbentrennung. */
 		protected Set<String> supportedLocales = new TreeSet<>();
 
+		/**
+		 * Hole den Ordner mit Dateien für die Silbentrennung.
+		 * 
+		 * @return Ordner
+		 * @throws IOException
+		 *             Ordner nicht definiert oder nicht gefunden
+		 */
 		public abstract String getHyphDictionaryPath() throws IOException;
 	}
 

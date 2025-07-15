@@ -11,15 +11,27 @@ import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Plattform für Windows-abhängige Funktionen.
+ * 
+ * @author StefanKowski
+ */
 public class Windows extends Platform {
 
 	/** Logger. */
 	private static Logger logger = LoggerFactory.getLogger(Windows.class);
 
+	/**
+	 * Standardkonstruktor.
+	 */
 	Windows() {
 
+		// nichts zu tun
 	}
 
+	/**
+	 * Plattformbereich: LibreOffice.
+	 */
 	public class LibreOffice extends Platform.LibreOffice {
 
 		@Override
@@ -33,12 +45,12 @@ public class Windows extends Platform {
 
 			logger.info("Hyphenation base folder: {}", baseFolder.toString());
 
-			// TODO in Basisklasse
 			String[] entries = baseFolder.toFile().list();
 			for (String entry : entries) {
 
 				if (entry.startsWith("dict-")) {
 
+					// TODO ggf. in Basisklasse
 					// hyph-Dateien ermitteln
 					String[] hyphFiles = Paths.get(baseFolder.toString(), entry).toFile().list(new FilenameFilter() {
 						@Override
