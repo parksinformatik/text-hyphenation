@@ -30,12 +30,12 @@ public class WindowsTest {
 			System.out.println(baseFolder);
 			Assertions.assertTrue(baseFolder.toFile().exists());
 
-			Locale result = platform.LibreOffice().findBestMatchingLocale("de");
-			Assertions.assertNotNull(result);
-			result = platform.LibreOffice().findBestMatchingLocale("de_CH");
-			Assertions.assertNotNull(result);
+			Locale locale = platform.LibreOffice().findBestMatchingLocale("de");
+			Assertions.assertNotNull(locale);
+			locale = platform.LibreOffice().findBestMatchingLocale("de_CH");
+			Assertions.assertNotNull(locale);
 
-			Path hyphenationFile = platform.LibreOffice().getHyphenationDictionaryFile(baseFolder, result);
+			Path hyphenationFile = platform.LibreOffice().getHyphenationDictionaryFile(baseFolder, locale);
 			System.out.println(hyphenationFile.toString());
 
 			LiangHyphenator hyphenator = new LiangHyphenator();
