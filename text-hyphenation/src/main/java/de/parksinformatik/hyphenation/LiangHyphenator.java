@@ -3,21 +3,28 @@ package de.parksinformatik.hyphenation;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * Implementation of Liang's hyphenation algorithm for Java Compatible with TeX and LibreOffice .dic files
  */
 public class LiangHyphenator {
 
+	/** Logger. */
+	private static Logger logger = LoggerFactory.getLogger(LiangHyphenator.class);
+
 	private Map<String, int[]> patterns;
 	private Map<String, String> exceptions;
 	private int leftHyphenMin = 2;
-	private int rightHyphenMin = 3;
+	private int rightHyphenMin = 2;
 
 	public LiangHyphenator() {
 		this.patterns = new HashMap<>();
@@ -33,11 +40,11 @@ public class LiangHyphenator {
 	 * @throws IOException
 	 *             if file cannot be read
 	 */
-	public void loadDictionary(String dicFile) throws IOException {
+	public void loadDictionary(Path dicFile) throws IOException {
 
 		// First pass: determine format
 		boolean isTexFormat = false;
-		try (BufferedReader reader = new BufferedReader(new FileReader(dicFile))) {
+		try (BufferedReader reader = new BufferedReader(new FileReader(dicFile.toFile()))) {
 			String line;
 			while ((line = reader.readLine()) != null) {
 				if (line.contains("\\patterns{") || line.contains("\\hyphenation{")) {
@@ -47,10 +54,10 @@ public class LiangHyphenator {
 			}
 		}
 
-		System.out.println("Detected format: " + (isTexFormat ? "TeX" : "LibreOffice"));
+		logger.info("Detected format: {}", isTexFormat ? "TeX" : "LibreOffice");
 
 		// Second pass: process the file
-		try (BufferedReader reader = new BufferedReader(new FileReader(dicFile))) {
+		try (BufferedReader reader = new BufferedReader(new FileReader(dicFile.toFile()))) {
 			String line;
 			boolean inPatterns = false;
 			boolean inExceptions = false;
@@ -191,8 +198,13 @@ public class LiangHyphenator {
 	 * Add a pattern to the pattern map
 	 */
 	void addPattern(String pattern) {
+
 		StringBuilder chars = new StringBuilder();
 		List<Integer> nums = new ArrayList<>();
+
+		if (pattern.matches(".*[13579][a-z][13579].*")) {
+			logger.warn("Pattern {} may create single-letter fragments", pattern);
+		}
 
 		// Parse the pattern, extracting characters and numbers
 		for (int i = 0; i < pattern.length(); i++) {
@@ -252,7 +264,8 @@ public class LiangHyphenator {
 	 * @return The word with hyphenation points marked with hyphens
 	 */
 	public String hyphenate(String word, boolean debug) {
-		if (word == null || word.length() < 4) {
+
+		if (word == null || word.length() < leftHyphenMin + rightHyphenMin) {
 			return word;
 		}
 
@@ -317,17 +330,41 @@ public class LiangHyphenator {
 
 		// Build the result - FIXED: Correct indexing for weights array
 		StringBuilder result = new StringBuilder();
+		// for (int i = 1; i < word.length(); i++) {
+		// result.append(originalWord.charAt(i - 1));
+		//
+		// // Check if we can hyphenate at this position
+		// // The weights array is indexed based on the padded word, so we need to add 1 to account for the leading dot
+		// int weightIndex = i + 1; // Position in the padded word
+		// if (weightIndex < weights.length && weights[weightIndex] % 2 == 1 && i >= leftHyphenMin
+		// && i <= word.length() - rightHyphenMin) {
+		// result.append('-');
+		// if (debug) {
+		// System.out.println("Hyphenation point at position " + i + " (weight=" + weights[weightIndex] + ")");
+		// }
+		// }
+		// }
+		int lastHyphenPos = -1;
+
 		for (int i = 1; i < word.length(); i++) {
 			result.append(originalWord.charAt(i - 1));
 
-			// Check if we can hyphenate at this position
-			// The weights array is indexed based on the padded word, so we need to add 1 to account for the leading dot
-			int weightIndex = i + 1; // Position in the padded word
-			if (weightIndex < weights.length && weights[weightIndex] % 2 == 1 && i >= leftHyphenMin
-					&& i <= word.length() - rightHyphenMin) {
-				result.append('-');
-				if (debug) {
-					System.out.println("Hyphenation point at position " + i + " (weight=" + weights[weightIndex] + ")");
+			int weightIndex = i + 1;
+			if (weightIndex < weights.length && weights[weightIndex] % 2 == 1) {
+				// Check both left and right margins
+				boolean leftValid = (i - lastHyphenPos - 1) >= leftHyphenMin;
+				boolean rightValid = (word.length() - i) >= rightHyphenMin;
+
+				if (leftValid && rightValid) {
+					result.append('-');
+					lastHyphenPos = i - 1;
+					if (debug) {
+						System.out.println("Valid hyphen at position " + i + " (left=" + (i) + ", right="
+								+ (word.length() - i) + ")");
+					}
+				} else if (debug) {
+					System.out.println("Rejected hyphen at position " + i + " (left=" + (i) + ", right="
+							+ (word.length() - i) + ")");
 				}
 			}
 		}
@@ -497,6 +534,8 @@ public class LiangHyphenator {
 		}
 	}
 
+	// TODO Beginn Testcode
+
 	/**
 	 * Example usage and testing
 	 */
@@ -546,7 +585,7 @@ class DictionaryLoader {
 	/**
 	 * Load a TeX-style .dic file
 	 */
-	public static void loadTexDictionary(LiangHyphenator hyphenator, String filename) throws IOException {
+	public static void loadTexDictionary(LiangHyphenator hyphenator, Path filename) throws IOException {
 		hyphenator.loadDictionary(filename);
 	}
 
@@ -554,7 +593,7 @@ class DictionaryLoader {
 	 * Load a LibreOffice-style .dic file LibreOffice uses a slightly different format but the core algorithm is the
 	 * same
 	 */
-	public static void loadLibreOfficeDictionary(LiangHyphenator hyphenator, String filename) throws IOException {
+	public static void loadLibreOfficeDictionary(LiangHyphenator hyphenator, Path filename) throws IOException {
 		// LibreOffice dictionaries often have additional metadata
 		// This method could be extended to handle those differences
 		hyphenator.loadDictionary(filename);

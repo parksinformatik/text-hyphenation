@@ -1,12 +1,8 @@
 package de.parksinformatik.hyphenation.platform;
 
-import java.io.File;
-import java.io.FilenameFilter;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.Locale;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,10 +17,27 @@ public class Windows extends Platform {
 	/** Logger. */
 	private static Logger logger = LoggerFactory.getLogger(Windows.class);
 
+	private static final LibreOffice libreOffice;
+
+	static {
+
+		libreOffice = new LibreOffice();
+		try {
+
+			// LibreOffice-Support initialisieren
+			libreOffice.init();
+
+		} catch (IOException e) {
+
+			String msg = String.format("Cannot initialize LibreOffice support: %s", e.getMessage());
+			logger.error(msg);
+		}
+	}
+
 	/**
 	 * Standardkonstruktor.
 	 */
-	Windows() {
+	public Windows() {
 
 		// nichts zu tun
 	}
@@ -32,10 +45,21 @@ public class Windows extends Platform {
 	/**
 	 * Plattformbereich: LibreOffice.
 	 */
-	public class LibreOffice extends Platform.LibreOffice {
+	public static class LibreOffice extends Platform.LibreOffice {
+
+		/**
+		 * Initialisiere die LibreOffice-Unterstützung.
+		 * 
+		 * @throws IOException
+		 *             Fehler bei der Initialisierung
+		 */
+		public void init() throws IOException {
+
+			getHyphenationLocales(getHyphenationDictionaryBaseFolder());
+		}
 
 		@Override
-		public String getHyphDictionaryPath() throws IOException {
+		public Path getHyphenationDictionaryBaseFolder() throws IOException {
 
 			Path baseFolder = Paths.get(System.getenv("ProgramFiles"), "LibreOffice", "share", "extensions");
 			if (!baseFolder.toFile().exists()) {
@@ -45,34 +69,13 @@ public class Windows extends Platform {
 
 			logger.info("Hyphenation base folder: {}", baseFolder.toString());
 
-			String[] entries = baseFolder.toFile().list();
-			for (String entry : entries) {
-
-				if (entry.startsWith("dict-")) {
-
-					// TODO ggf. in Basisklasse
-					// hyph-Dateien ermitteln
-					String[] hyphFiles = Paths.get(baseFolder.toString(), entry).toFile().list(new FilenameFilter() {
-						@Override
-						public boolean accept(File dir, String name) {
-							return name.startsWith("hyph_");
-						}
-					});
-					if (hyphFiles.length > 0) {
-						System.out.println("  " + Arrays.toString(hyphFiles));
-
-						supportedLocales.add(Locale.of(entry.substring(5)).toString());
-					}
-				}
-			}
-
-			return baseFolder.toString();
+			return baseFolder;
 		}
 	}
 
 	@Override
 	public de.parksinformatik.hyphenation.platform.Platform.LibreOffice LibreOffice() {
 
-		return new LibreOffice();
+		return libreOffice;
 	}
 }

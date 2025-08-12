@@ -1,6 +1,7 @@
 package de.parksinformatik.hyphenation;
 
 import java.io.IOException;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -8,12 +9,12 @@ import org.junit.jupiter.api.Test;
 public class HyphenationTest {
 
 	@Test
-	public void test() {
+	public void german() {
 
 		try {
 
 			LiangHyphenator hyphenator = new LiangHyphenator();
-			hyphenator.loadDictionary("src/test/resources/hyph_de_DE.dic");
+			hyphenator.loadDictionary(Path.of("src/test/resources/hyph_de_DE.dic"));
 
 			// Check if the dictionary loaded correctly
 			// hyphenator.getStatistics();
@@ -47,6 +48,30 @@ public class HyphenationTest {
 			Assertions.assertEquals("De-mo-hand-buch", result);
 			result = hyphenator.hyphenate("Hauptsekretariat");
 			Assertions.assertEquals("Haupt-se-kre-ta-ri-at", result);
+
+		} catch (IOException e) {
+
+			Assertions.fail(e.getMessage());
+		}
+	}
+
+	@Test
+	public void english() {
+
+		try {
+
+			LiangHyphenator hyphenator = new LiangHyphenator();
+			hyphenator.loadDictionary(Path.of("src/test/resources/hyph_en_US.dic"));
+
+			// Test the hyphenation
+			String result = hyphenator.hyphenate("hyphenation", false); // true for debug output
+			Assertions.assertEquals("hy-phen-ation", result);
+
+			result = hyphenator.hyphenate("dictionary", false);
+			Assertions.assertEquals("dic-tio-nary", result);
+
+			result = hyphenator.hyphenate("LibreOffice", false);
+			Assertions.assertEquals("Li-bre-Of-fice", result);
 
 		} catch (IOException e) {
 

@@ -1,12 +1,15 @@
 package de.parksinformatik.hyphenation.platform;
 
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Locale;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
+
+import de.parksinformatik.hyphenation.LiangHyphenator;
 
 /**
  * Testfälle für Klasse Windows.
@@ -23,9 +26,20 @@ public class WindowsTest {
 
 		try {
 
-			String baseFolder = platform.LibreOffice().getHyphDictionaryPath();
+			Path baseFolder = platform.LibreOffice().getHyphenationDictionaryBaseFolder();
 			System.out.println(baseFolder);
-			Assertions.assertTrue(new File(baseFolder).exists());
+			Assertions.assertTrue(baseFolder.toFile().exists());
+
+			Locale result = platform.LibreOffice().findBestMatchingLocale("de");
+			Assertions.assertNotNull(result);
+			result = platform.LibreOffice().findBestMatchingLocale("de_CH");
+			Assertions.assertNotNull(result);
+
+			Path hyphenationFile = platform.LibreOffice().getHyphenationDictionaryFile(baseFolder, result);
+			System.out.println(hyphenationFile.toString());
+
+			LiangHyphenator hyphenator = new LiangHyphenator();
+			hyphenator.loadDictionary(hyphenationFile);
 
 		} catch (IOException e) {
 
