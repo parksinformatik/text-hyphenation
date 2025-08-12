@@ -1,8 +1,14 @@
 package de.parksinformatik.hyphenation.platform;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FilenameFilter;
 import java.io.IOException;
-import java.util.Set;
-import java.util.TreeSet;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
 
 import org.apache.commons.lang3.SystemUtils;
 import org.slf4j.Logger;
@@ -53,7 +59,7 @@ public abstract class Platform {
 	public static abstract class LibreOffice {
 
 		/** Unterstützte Gebietsschemata für die Silbentrennung. */
-		protected Set<String> supportedLocales = new TreeSet<>();
+		protected List<Locale> supportedLocales = new LinkedList<>();
 
 		/**
 		 * Hole den Ordner mit Dateien für die Silbentrennung.
@@ -62,8 +68,107 @@ public abstract class Platform {
 		 * @throws IOException
 		 *             Ordner nicht definiert oder nicht gefunden
 		 */
-		public abstract String getHyphDictionaryPath() throws IOException;
+		public abstract Path getHyphenationDictionaryBaseFolder() throws IOException;
+
+		/**
+		 * Ermittle Gebietsschemata, für die Silbentrennungsdaten zur Verfügung stehen.
+		 * 
+		 * @param baseFolder
+		 *            Ordner mit Dateien für die Silbentrennung
+		 */
+		public void getHyphenationLocales(Path baseFolder) {
+
+			String[] entries = baseFolder.toFile().list();
+			for (String entry : entries) {
+
+				if (entry.startsWith("dict-")) {
+
+					// hyph-Dateien ermitteln
+					String[] hyphFiles = Paths.get(baseFolder.toString(), entry).toFile().list(new FilenameFilter() {
+
+						@Override
+						public boolean accept(File dir, String name) {
+
+							return name.startsWith("hyph_");
+						}
+					});
+					if (hyphFiles.length > 0) {
+
+						for (String file : hyphFiles) {
+
+							String localeStr = file.substring(5).contains("_") ? file.substring(5, 10)
+									: file.substring(5, 7);
+							supportedLocales.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
+						}
+					}
+				}
+			}
+		}
+
+		/**
+		 * Finde das am besten passende Gebietsschema.
+		 * 
+		 * @param localeStr
+		 *            Gebietsschema (z.B. "de_DE" oder "de")
+		 * @return Gebietsschema oder null, wenn kein Passendes gefunden
+		 */
+		public Locale findBestMatchingLocale(String localeStr) {
+
+			Locale targetLocale = Locale.forLanguageTag(localeStr.replace('_', '-'));
+
+			Locale bestMatch = null;
+			for (Locale locale : supportedLocales) {
+
+				if (locale.equals(targetLocale)) {
+
+					return locale; // Perfekte Übereinstimmung
+				}
+			}
+
+			// Versuche, nach Sprache zu matchen
+			for (Locale locale : supportedLocales) {
+
+				if (locale.getLanguage().equals(targetLocale.getLanguage())) {
+
+					bestMatch = locale;
+					break;
+				}
+			}
+
+			return bestMatch;
+		}
+
+		/**
+		 * Hole die Silbentrennungsdatei für das angegebene Gebietsschema.
+		 * 
+		 * @param baseFolder
+		 *            Ordner mit Dateien für die Silbentrennung
+		 * @param locale
+		 *            Gebietsschema
+		 * @return Pfad der Silbentrennungsdatei
+		 * @throws FileNotFoundException
+		 *             Keine Silbentrennungsdatei gefunden
+		 */
+		public Path getHyphenationDictionaryFile(Path baseFolder, Locale locale) throws FileNotFoundException {
+
+			Path langBaseFolder = Path.of(baseFolder.toString(), "dict-" + locale.getLanguage());
+
+			Path hyphenationDictionaryFile = Path.of(langBaseFolder.toString(),
+					"hyph_" + locale.getLanguage() + "_" + locale.getCountry() + ".dic");
+			if (!hyphenationDictionaryFile.toFile().exists()) {
+
+				throw new FileNotFoundException(
+						"Hyphenation file " + hyphenationDictionaryFile.toString() + " does not exist");
+			}
+
+			return hyphenationDictionaryFile;
+		}
 	}
 
+	/**
+	 * Hole die LibreOffice-Unterstützung.
+	 * 
+	 * @return LibreOffice-Unterstützung
+	 */
 	public abstract LibreOffice LibreOffice();
 }
