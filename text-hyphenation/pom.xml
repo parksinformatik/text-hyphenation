@@ -82,10 +82,11 @@
 						<autoVersionSubmodules>true</autoVersionSubmodules>
 						<releaseProfiles>release</releaseProfiles>
 						<goals>deploy</goals>
+						<arguments>-Dmaven.deploy.skip=true</arguments>	<!-- Nach Release nicht automatisch deployen -->
 						<tagNameFormat>v@{project.version}</tagNameFormat>
 						<pushChanges>true</pushChanges>
 						<localCheckout>false</localCheckout>
-					</configuration>
+ 					</configuration>
 				</plugin>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
