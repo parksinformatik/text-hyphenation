@@ -101,6 +101,10 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-gpg-plugin</artifactId>
 					<version>3.2.8</version>
+					<configuration>
+						<keyname>7F1A1B7F7AC08B02CADC35C1D6DE27B884761BEC</keyname>
+	    				<passphrase>${gpg.passphrase}</passphrase>
+    				</configuration>					
 				</plugin>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
