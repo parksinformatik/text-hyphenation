@@ -14,7 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Implementation of Liang's hyphenation algorithm for Java Compatible with TeX and LibreOffice .dic files
+ * Implementation of Liang's hyphenation algorithm for Java Compatible with TeX and LibreOffice .dic files.
  */
 public class LiangHyphenator {
 
@@ -33,7 +33,7 @@ public class LiangHyphenator {
 
 	/**
 	 * Load hyphenation patterns from a .dic file Supports both TeX format (with \patterns{} sections) and LibreOffice
-	 * format (direct patterns)
+	 * format (direct patterns).
 	 * 
 	 * @param dicFile
 	 *            Path to the .dic file
@@ -328,22 +328,8 @@ public class LiangHyphenator {
 			System.out.println();
 		}
 
-		// Build the result - FIXED: Correct indexing for weights array
+		// Build the result
 		StringBuilder result = new StringBuilder();
-		// for (int i = 1; i < word.length(); i++) {
-		// result.append(originalWord.charAt(i - 1));
-		//
-		// // Check if we can hyphenate at this position
-		// // The weights array is indexed based on the padded word, so we need to add 1 to account for the leading dot
-		// int weightIndex = i + 1; // Position in the padded word
-		// if (weightIndex < weights.length && weights[weightIndex] % 2 == 1 && i >= leftHyphenMin
-		// && i <= word.length() - rightHyphenMin) {
-		// result.append('-');
-		// if (debug) {
-		// System.out.println("Hyphenation point at position " + i + " (weight=" + weights[weightIndex] + ")");
-		// }
-		// }
-		// }
 		int lastHyphenPos = -1;
 
 		for (int i = 1; i < word.length(); i++) {
@@ -531,97 +517,6 @@ public class LiangHyphenator {
 			if (patterns.size() > 10) {
 				System.out.println("... and " + (patterns.size() - 10) + " more patterns");
 			}
-		}
-	}
-
-	// TODO Beginn Testcode
-
-	/**
-	 * Example usage and testing
-	 */
-	public static void main(String[] args) {
-		LiangHyphenator hyphenator = new LiangHyphenator();
-
-		try {
-			// Add some German patterns for testing "Sparpreisfinder"
-			hyphenator.addPattern("spar3p"); // Allows hyphenation after "spar"
-			hyphenator.addPattern("3preis"); // Allows hyphenation before "preis"
-			hyphenator.addPattern("eis3f"); // Allows hyphenation after "preis"
-			hyphenator.addPattern("3find"); // Allows hyphenation before "find"
-			hyphenator.addPattern("in3d"); // Allows hyphenation after "fin"
-
-			// Test the problematic word
-			String testWord = "Sparpreisfinder";
-			System.out.println("Testing word: " + testWord);
-			System.out.println("Result: " + hyphenator.hyphenate(testWord, true));
-
-			// Test words
-			String[] testWords = { "hyphenation", "algorithm", "computer", "implementation", "dictionary", "pattern",
-					"LibreOffice", "Sparpreisfinder" };
-
-			System.out.println("\nRegular test words:");
-			System.out.println("===================");
-			;
-
-			for (String word : testWords) {
-				String result = hyphenator.hyphenate(word);
-				int[] points = hyphenator.getHyphenationPoints(word);
-
-				System.out.printf("%-15s -> %-20s (points: %s)%n", word, result, Arrays.toString(points));
-			}
-
-		} catch (Exception e) {
-			System.err.println("Error: " + e.getMessage());
-			e.printStackTrace();
-		}
-	}
-}
-
-/**
- * Utility class for loading different dictionary formats
- */
-class DictionaryLoader {
-
-	/**
-	 * Load a TeX-style .dic file
-	 */
-	public static void loadTexDictionary(LiangHyphenator hyphenator, Path filename) throws IOException {
-		hyphenator.loadDictionary(filename);
-	}
-
-	/**
-	 * Load a LibreOffice-style .dic file LibreOffice uses a slightly different format but the core algorithm is the
-	 * same
-	 */
-	public static void loadLibreOfficeDictionary(LiangHyphenator hyphenator, Path filename) throws IOException {
-		// LibreOffice dictionaries often have additional metadata
-		// This method could be extended to handle those differences
-		hyphenator.loadDictionary(filename);
-	}
-
-	/**
-	 * Create a simple English dictionary for testing
-	 */
-	public static void loadBasicEnglishPatterns(LiangHyphenator hyphenator) {
-		// Add some common English hyphenation patterns
-		String[] patterns = { ".ach4", ".ad4der", ".al3t", ".am5at", ".an5c", ".ang4", ".ani5m", ".ant4", ".an3te",
-				".an3ti", ".ar5s", ".ar4tie", ".ar4ty", ".as3c", ".as1p", ".as1s", ".aw4", "1ba", "1be", "1bi", "1bo",
-				"1bu", "1by", "2b1d", "b2l", "b2r", "2b1s", "2b1t", "2b1v", "1ca", "1ce", "1ch", "1ci", "1cl", "1co",
-				"1cr", "1cu", "1cy", "2c1d", "2c1f", "2c1g", "2c1h", "2c1k", "2c1l", "2c1m", "2c1n", "2c1p", "2c1q",
-				"2c1r", "2c1s", "2c1t", "2c1v", "2c1w", "2c1x", "2c1z", "1da", "1de", "1di", "1do", "1dr", "1du", "1dy",
-				"2d1d", "2d1f", "2d1g", "2d1k", "2d1l", "2d1m", "2d1n", "2d1p", "2d1r", "2d1s", "2d1t", "2d1v", "2d1w",
-				"2d1z", "1fa", "1fe", "1fi", "1fl", "1fo", "1fr", "1fu", "1fy", "2f1b", "2f1c", "2f1d", "2f1f", "2f1g",
-				"2f1h", "2f1j", "2f1k", "2f1l", "2f1m", "2f1n", "2f1p", "2f1q", "2f1r", "2f1s", "2f1t", "2f1v", "2f1w",
-				"2f1x", "2f1z", "1ga", "1ge", "1gh", "1gi", "1gl", "1go", "1gr", "1gu", "1gy", "2g1b", "2g1c", "2g1d",
-				"2g1f", "2g1g", "2g1h", "2g1k", "2g1l", "2g1m", "2g1n", "2g1p", "2g1q", "2g1r", "2g1s", "2g1t", "2g1v",
-				"2g1w", "2g1x", "2g1z", "1ha", "1he", "1hi", "1ho", "1hu", "1hy", "2h1b", "2h1c", "2h1d", "2h1f",
-				"2h1g", "2h1h", "2h1j", "2h1k", "2h1l", "2h1m", "2h1n", "2h1p", "2h1q", "2h1r", "2h1s", "2h1t", "2h1v",
-				"2h1w", "2h1x", "2h1z", "hy3p", "3phen", "a3tion", "2tion", "com3p", "3put", "put3er", "al3go",
-				"go3rithm", "im3ple", "ple3men", "men3ta", "ta3tion", "li3bre", "bre2of", "of3fice", "libre3of",
-				"of1fice", "dic3tio", "tio4n", "pat3tern", "ter4n", "3li", "li3b", "b3r", "re3o", "of3f", "f3fice" };
-
-		for (String pattern : patterns) {
-			hyphenator.addPattern(pattern);
 		}
 	}
 }
