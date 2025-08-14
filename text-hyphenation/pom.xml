@@ -104,6 +104,12 @@
 					<configuration>
 						<keyname>${gpg.signing.keyname}</keyname>
 	    				<passphrase>${gpg.signing.passphrase}</passphrase>
+						<gpgArguments>
+							<arg>--pinentry-mode</arg>
+							<arg>loopback</arg>
+							<arg>--batch</arg>
+							<arg>--yes</arg>
+						</gpgArguments>	    				
     				</configuration>					
 				</plugin>
 				<plugin>
