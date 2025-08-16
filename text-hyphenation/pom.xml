@@ -9,6 +9,22 @@
 		<url>https://www.parks-informatik.de</url>
 	</organization>
 
+ 	<developers>
+		<developer>
+			<id>devops-artifact-releases</id>
+			<name>Parks Informatik GmbH - Artifact Releases</name>
+			<email>devops-artifact-releases@parks-informatik.de</email>
+		</developer>
+	</developers>
+  
+    <licenses>
+		<license>
+			<name>Apache-2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+			<distribution>repo</distribution>
+		</license>
+    </licenses>
+    
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.build.timestamp.format>yyyyMMdd'T'HHmmss'Z'</maven.build.timestamp.format>
@@ -18,8 +34,8 @@
 		<connection>scm:git:https://wit-app-01.parks.local/git/parksutilities.git</connection>
 		<developerConnection>scm:git:https://wit-app-01.parks.local/git/parksutilities.git</developerConnection>
 		<url>https://wit-app-01.parks.local/git</url>
-	  <tag>HEAD</tag>
-  </scm>
+		<tag>HEAD</tag>
+	</scm>
 
 	<distributionManagement>
 	    <snapshotRepository>
