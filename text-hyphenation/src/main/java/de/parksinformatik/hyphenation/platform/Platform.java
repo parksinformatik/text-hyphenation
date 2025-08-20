@@ -95,6 +95,8 @@ public abstract class Platform {
 		/**
 		 * Ermittle Gebietsschemata, für die Silbentrennungsdaten zur Verfügung stehen.
 		 * 
+		 * TODO Testfall mit/ohne Unterordner
+		 * 
 		 * @param baseFolder
 		 *            Ordner mit Dateien für die Silbentrennung
 		 */
@@ -118,13 +120,28 @@ public abstract class Platform {
 
 						for (String file : hyphFiles) {
 
-							String localeStr = file.substring(5).contains("_") ? file.substring(5, 10)
-									: file.substring(5, 7);
+							String localeStr = localeFromFilename(file);
 							supportedLocales.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
 						}
 					}
+				} else if (entry.startsWith("hyph_")) { // Linux: Dateien können direkt in /usr/share/hyphen liegen
+
+					String localeStr = localeFromFilename(entry);
+					supportedLocales.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
 				}
 			}
+		}
+
+		/**
+		 * Hole Gebietsschema aus Dateiname.
+		 * 
+		 * @param file
+		 *            Dateiname
+		 * @return Gebietsschema
+		 */
+		private static String localeFromFilename(String file) {
+			String localeStr = file.substring(5).contains("_") ? file.substring(5, 10) : file.substring(5, 7);
+			return localeStr;
 		}
 
 		/**
