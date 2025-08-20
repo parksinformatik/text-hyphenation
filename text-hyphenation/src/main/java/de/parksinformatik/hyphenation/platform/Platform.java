@@ -20,7 +20,6 @@ import java.io.FileNotFoundException;
 import java.io.FilenameFilter;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
@@ -48,10 +47,14 @@ public abstract class Platform {
 
 			thePlatform = new Windows();
 
-		} else if(SystemUtils.IS_OS_MAC) {
-			
+		} else if (SystemUtils.IS_OS_MAC) {
+
 			thePlatform = new MacOS();
-			
+
+		} else if (SystemUtils.IS_OS_LINUX) {
+
+			thePlatform = new Linux();
+
 		} else {
 
 			// Fehler: Plattform wird nicht unterstützt
@@ -103,7 +106,7 @@ public abstract class Platform {
 				if (entry.startsWith("dict-")) {
 
 					// hyph-Dateien ermitteln
-					String[] hyphFiles = Paths.get(baseFolder.toString(), entry).toFile().list(new FilenameFilter() {
+					String[] hyphFiles = Path.of(baseFolder.toString(), entry).toFile().list(new FilenameFilter() {
 
 						@Override
 						public boolean accept(File dir, String name) {
@@ -123,7 +126,7 @@ public abstract class Platform {
 				}
 			}
 		}
-		
+
 		/**
 		 * Finde das am besten passende Gebietsschema.
 		 * 

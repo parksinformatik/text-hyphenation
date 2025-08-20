@@ -12,7 +12,7 @@ import org.junit.jupiter.api.condition.OS;
 import de.parksinformatik.hyphenation.LiangHyphenator;
 
 /**
- * Testfälle für Klasse MacOS.
+ * Testfälle für Klasse {@link MacOS}.
  * 
  * @author StefanKowski
  */
