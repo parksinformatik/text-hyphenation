@@ -48,6 +48,10 @@ public abstract class Platform {
 
 			thePlatform = new Windows();
 
+		} else if(SystemUtils.IS_OS_MAC) {
+			
+			thePlatform = new MacOS();
+			
 		} else {
 
 			// Fehler: Plattform wird nicht unterstützt
@@ -119,7 +123,7 @@ public abstract class Platform {
 				}
 			}
 		}
-
+		
 		/**
 		 * Finde das am besten passende Gebietsschema.
 		 * 
