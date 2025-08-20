@@ -17,7 +17,6 @@ package de.parksinformatik.hyphenation.platform;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -76,7 +75,7 @@ public class Windows extends Platform {
 		@Override
 		public Path getHyphenationDictionaryBaseFolder() throws IOException {
 
-			Path baseFolder = Paths.get(System.getenv("ProgramFiles"), "LibreOffice", "share", "extensions");
+			Path baseFolder = Path.of(System.getenv("ProgramFiles"), "LibreOffice", "share", "extensions");
 			if (!baseFolder.toFile().exists()) {
 
 				throw new IOException("Base folder " + baseFolder.toString() + " does not exist");

@@ -12,7 +12,7 @@ import org.junit.jupiter.api.condition.OS;
 import de.parksinformatik.hyphenation.LiangHyphenator;
 
 /**
- * Testfälle für Klasse Windows.
+ * Testfälle für Klasse {@link Windows}.
  * 
  * @author StefanKowski
  */
