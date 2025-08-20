@@ -77,7 +77,8 @@ public class MacOS extends Platform {
 		@Override
 		public Path getHyphenationDictionaryBaseFolder() throws IOException {
 
-			Path baseFolder = Paths.get(File.separator, "Applications", "LibreOffice.app", "Contents", "Resources", "extensions");
+			Path baseFolder = Paths.get(File.separator, "Applications", "LibreOffice.app", "Contents", "Resources",
+					"extensions");
 			if (!baseFolder.toFile().exists()) {
 
 				throw new IOException("Base folder " + baseFolder.toString() + " does not exist");
