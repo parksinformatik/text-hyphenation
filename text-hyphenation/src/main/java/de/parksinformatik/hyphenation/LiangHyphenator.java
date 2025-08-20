@@ -217,7 +217,7 @@ public class LiangHyphenator {
 		StringBuilder chars = new StringBuilder();
 		List<Integer> nums = new ArrayList<>();
 
-		if (pattern.matches(".*[13579][a-z][13579].*")) {
+		if (pattern.matches("(^.?\\w[13579]|[13579]\\w\\.?$)")) { // ".*[13579][a-z][13579].*")) {
 			logger.warn("Pattern {} may create single-letter fragments", pattern);
 		}
 
