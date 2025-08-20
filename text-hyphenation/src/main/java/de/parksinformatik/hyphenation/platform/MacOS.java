@@ -15,7 +15,6 @@
  */
 package de.parksinformatik.hyphenation.platform;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -77,8 +76,7 @@ public class MacOS extends Platform {
 		@Override
 		public Path getHyphenationDictionaryBaseFolder() throws IOException {
 
-			Path baseFolder = Paths.get(File.separator, "Applications", "LibreOffice.app", "Contents", "Resources",
-					"extensions");
+			Path baseFolder = Paths.get("/", "Applications", "LibreOffice.app", "Contents", "Resources", "extensions");
 			if (!baseFolder.toFile().exists()) {
 
 				throw new IOException("Base folder " + baseFolder.toString() + " does not exist");
