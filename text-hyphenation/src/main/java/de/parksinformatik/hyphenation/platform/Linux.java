@@ -75,7 +75,8 @@ public class Linux extends Platform {
 		@Override
 		public Path getHyphenationDictionaryBaseFolder() throws IOException {
 
-			Path[] paths = { Path.of("/usr/share/libreoffice/share/extensions"), Path.of("/usr/share/hyphen") };
+			Path[] paths = { Path.of("/usr/share/libreoffice/share/extensions"), Path.of("/usr/share/hyphen"),
+					Path.of("/usr/share/hunspell"), Path.of("/usr/share/myspell") };
 
 			for (Path baseFolder : paths) {
 
