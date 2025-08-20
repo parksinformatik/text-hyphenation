@@ -84,6 +84,15 @@ public abstract class Platform {
 		protected List<Locale> supportedLocales = new LinkedList<>();
 
 		/**
+		 * Hole die unterstützten Gebietsschemata.
+		 * 
+		 * @return Gebietsschemata (Liste kann leer sein)
+		 */
+		public List<Locale> getSupportedLocales() {
+			return supportedLocales;
+		}
+
+		/**
 		 * Hole den Ordner mit Dateien für die Silbentrennung.
 		 * 
 		 * @return Ordner
@@ -95,12 +104,13 @@ public abstract class Platform {
 		/**
 		 * Ermittle Gebietsschemata, für die Silbentrennungsdaten zur Verfügung stehen.
 		 * 
-		 * TODO Testfall mit/ohne Unterordner
-		 * 
 		 * @param baseFolder
 		 *            Ordner mit Dateien für die Silbentrennung
+		 * @return Gebietsschemata (Liste kann leer sein)
 		 */
-		public void getHyphenationLocales(Path baseFolder) {
+		public static List<Locale> getHyphenationLocales(Path baseFolder) {
+
+			List<Locale> result = new LinkedList<>();
 
 			String[] entries = baseFolder.toFile().list();
 			for (String entry : entries) {
@@ -121,15 +131,17 @@ public abstract class Platform {
 						for (String file : hyphFiles) {
 
 							String localeStr = localeFromFilename(file);
-							supportedLocales.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
+							result.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
 						}
 					}
 				} else if (entry.startsWith("hyph_")) { // Linux: Dateien können direkt in /usr/share/hyphen liegen
 
 					String localeStr = localeFromFilename(entry);
-					supportedLocales.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
+					result.add(Locale.forLanguageTag(localeStr.replace('_', '-')));
 				}
 			}
+
+			return result;
 		}
 
 		/**

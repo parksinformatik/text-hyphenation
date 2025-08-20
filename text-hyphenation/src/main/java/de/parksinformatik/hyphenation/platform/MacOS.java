@@ -69,7 +69,7 @@ public class MacOS extends Platform {
 		 */
 		public void init() throws IOException {
 
-			getHyphenationLocales(getHyphenationDictionaryBaseFolder());
+			supportedLocales = getHyphenationLocales(getHyphenationDictionaryBaseFolder());
 		}
 
 		@Override
