@@ -37,17 +37,17 @@
 		<tag>HEAD</tag>
 	</scm>
 
-	<!-- <distributionManagement>
-	    <snapshotRepository>
-	        <id>sonatype-maven-central</id>
-	        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-	    </snapshotRepository>
-	    <repository>
-	        <id>sonatype-maven-central</id>
-	        <url>https://central.sonatype.com/api/v1/publisher/upload/</url>
-	    </repository>
-	</distributionManagement> -->
-
+	<distributionManagement>
+        <snapshotRepository>
+            <id>sonatype-maven-central</id>
+            <url>https://central.sonatype.com/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>sonatype-maven-central</id>
+            <url>https://central.sonatype.com/api/v1/publisher/releases/</url>
+        </repository>
+    </distributionManagement>
+    
 	<build>
 		<defaultGoal>clean install</defaultGoal>
 		<pluginManagement>
@@ -128,7 +128,7 @@
 						</gpgArguments>	    
     				</configuration>					
 				</plugin>
-				<plugin>
+				<!-- <plugin>
 					<groupId>org.sonatype.central</groupId>
 					<artifactId>central-publishing-maven-plugin</artifactId>
 					<version>0.8.0</version>
@@ -138,7 +138,7 @@
 						<autoPublish>true</autoPublish>
 						<waitUntil>published</waitUntil>						
 					</configuration>
-					<!-- <executions>
+					<executions>
         				<execution>
           					<id>publish</id>
           					<goals>
@@ -146,8 +146,8 @@
           					</goals>
 					        <phase>deploy</phase>
         				</execution>
-      				</executions> -->					
-				</plugin>
+      				</executions>					
+				</plugin> -->
 				<plugin>
 		            <groupId>org.owasp</groupId>
         		    <artifactId>dependency-check-maven</artifactId>
