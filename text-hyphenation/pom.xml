@@ -96,8 +96,8 @@
 						<autoVersionSubmodules>true</autoVersionSubmodules>
 						<releaseProfiles>release</releaseProfiles>
 						<goals>deploy</goals>
-						<arguments>-Dmaven.deploy.skip=true</arguments>	<!-- Nach Release nicht automatisch deployen -->
-						<tagNameFormat>v@{project.version}</tagNameFormat>
+						<!-- <arguments>-Dmaven.deploy.skip=true</arguments> --> <!-- Nach Release nicht automatisch deployen -->
+						<tagNameFormat>@{project.version}</tagNameFormat>
 						<pushChanges>true</pushChanges>
 						<localCheckout>false</localCheckout>
  					</configuration>
