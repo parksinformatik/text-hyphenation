@@ -148,6 +148,15 @@
 						<autoPublish>true</autoPublish>
 						<waitUntil>published</waitUntil>						
 					</configuration>
+					<executions>
+        				<execution>
+          					<id>publish</id>
+          					<goals>
+            					<goal>publish</goal>
+          					</goals>
+					        <phase>deploy</phase>
+        				</execution>
+      				</executions>					
 				</plugin>
 				<plugin>
 		            <groupId>org.owasp</groupId>
