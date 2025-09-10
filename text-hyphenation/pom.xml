@@ -124,7 +124,8 @@
 							<arg>loopback</arg>
 							<arg>--batch</arg>
 							<arg>--yes</arg>
-						</gpgArguments>	    				
+							<arg>--no-tty</arg>
+						</gpgArguments>	    
     				</configuration>					
 				</plugin>
 				<plugin>
