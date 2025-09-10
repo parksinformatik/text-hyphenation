@@ -2,7 +2,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.parksinformatik.components</groupId>
 	<artifactId>text-hyphenation</artifactId>
-	<version>0.0.4-SNAPSHOT</version>
+	<version>0.0.5-SNAPSHOT</version>
 
 	<organization>
 		<name>Parks Informatik GmbH</name>
@@ -122,6 +122,7 @@
 						<gpgArguments>
 							<arg>--pinentry-mode</arg>
 							<arg>loopback</arg>
+							<arg>--batch</arg>
 							<arg>--yes</arg>
 						</gpgArguments>	    				
     				</configuration>					
