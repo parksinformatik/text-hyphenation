@@ -1,4 +1,6 @@
-# Liang's Hyphenation Algorithm Explained
+# Java library for text hyphenation, using system dictionaries on Windows, Linux and MacOS
+
+## Liang's Hyphenation Algorithm Explained
 
 Liang's hyphenation algorithm is a classic method for determining where words can be broken at the end of lines. Developed by Franklin Mark Liang for his PhD thesis at Stanford University (1983), this algorithm is widely used in TeX, OpenOffice, LibreOffice, and other typesetting systems.
 

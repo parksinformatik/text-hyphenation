@@ -5,7 +5,7 @@
 	<version>0.0.3-SNAPSHOT</version>
 
 	<name>Parks Components - Hyphenation</name>
-	<description>Java library for text hyphenation, using system dictionaries</description>
+	<description>Java library for text hyphenation, using system dictionaries on Windows, Linux and MacOS</description>
 	<url>https://github.com/parksinformatik/text-hyphenation</url>
   
 	<organization>
