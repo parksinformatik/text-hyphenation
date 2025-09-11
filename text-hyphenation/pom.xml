@@ -2,7 +2,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.parksinformatik.components</groupId>
 	<artifactId>text-hyphenation</artifactId>
-	<version>0.0.3-SNAPSHOT</version>
+	<version>0.0.3</version>
 
 	<name>Parks Components - Hyphenation</name>
 	<description>Java library for text hyphenation, using system dictionaries on Windows, Linux and MacOS</description>
@@ -38,7 +38,7 @@
 		<connection>scm:git:https://github.com/parksinformatik/text-hyphenation.git</connection>
 		<developerConnection>scm:git:https://github.com/parksinformatik/text-hyphenation.git</developerConnection>
 		<url>https://github.com/parksinformatik/text-hyphenation</url>
-		<tag>HEAD</tag>
+		<tag>0.0.3</tag>
 	</scm>
     
 	<build>
