@@ -90,8 +90,8 @@
 						<releaseProfiles>release</releaseProfiles>
 						<goals>clean install central-publishing:publish</goals>
 						<tagNameFormat>@{project.version}</tagNameFormat>
-						<pushChanges>true</pushChanges>
-						<localCheckout>false</localCheckout>
+						<pushChanges>false</pushChanges>
+						<localCheckout>true</localCheckout>
  					</configuration>
 				</plugin>
 				<plugin>
