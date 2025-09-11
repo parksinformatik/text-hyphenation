@@ -6,7 +6,7 @@
 
 	<name>Parks Components - Hyphenation</name>
 	<description>Java library for text hyphenation, using system dictionaries</description>
-	<url>https://www.parks-informatik.de</url>
+	<url>https://github.com/parksinformatik/text-hyphenation</url>
   
 	<organization>
 		<name>Parks Informatik GmbH</name>
@@ -35,22 +35,11 @@
 	</properties>
 
 	<scm>
-		<connection>scm:git:https://wit-app-01.parks.local/git/parksutilities.git</connection>
-		<developerConnection>scm:git:https://wit-app-01.parks.local/git/parksutilities.git</developerConnection>
-		<url>https://wit-app-01.parks.local/git</url>
+		<connection>scm:git:https://github.com/parksinformatik/text-hyphenation.git</connection>
+		<developerConnection>scm:git:https://github.com/parksinformatik/text-hyphenation.git</developerConnection>
+		<url>https://github.com/parksinformatik/text-hyphenation</url>
 		<tag>HEAD</tag>
 	</scm>
-
-	<distributionManagement>
-        <snapshotRepository>
-            <id>sonatype-maven-central</id>
-            <url>https://central.sonatype.com/content/repositories/snapshots/</url>
-        </snapshotRepository>
-        <repository>
-            <id>sonatype-maven-central</id>
-            <url>https://central.sonatype.com/repository/maven-releases/</url>
-        </repository>
-    </distributionManagement>
     
 	<build>
 		<defaultGoal>clean install</defaultGoal>
@@ -100,7 +89,6 @@
 						<autoVersionSubmodules>true</autoVersionSubmodules>
 						<releaseProfiles>release</releaseProfiles>
 						<goals>clean install central-publishing:publish</goals>
-						<!-- <arguments>-Dmaven.deploy.skip=true</arguments> --> <!-- Nach Release nicht automatisch deployen -->
 						<tagNameFormat>@{project.version}</tagNameFormat>
 						<pushChanges>true</pushChanges>
 						<localCheckout>false</localCheckout>
