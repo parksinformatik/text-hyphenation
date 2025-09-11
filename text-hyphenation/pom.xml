@@ -4,6 +4,10 @@
 	<artifactId>text-hyphenation</artifactId>
 	<version>0.0.2-SNAPSHOT</version>
 
+	<name>Parks Components - Hyphenation</name>
+	<description>Java library for text hyphenation, using system dictionaries</description>
+	<url>https://www.parks-informatik.de</url>
+  
 	<organization>
 		<name>Parks Informatik GmbH</name>
 		<url>https://www.parks-informatik.de</url>
