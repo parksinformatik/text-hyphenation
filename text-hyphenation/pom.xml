@@ -2,7 +2,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.parksinformatik.components</groupId>
 	<artifactId>text-hyphenation</artifactId>
-	<version>0.0.3-SNAPSHOT</version>
+	<version>0.0.1-SNAPSHOT</version>
 
 	<organization>
 		<name>Parks Informatik GmbH</name>
@@ -37,16 +37,16 @@
 		<tag>HEAD</tag>
 	</scm>
 
-	<!-- <distributionManagement>
+	<distributionManagement>
         <snapshotRepository>
             <id>sonatype-maven-central</id>
             <url>https://central.sonatype.com/content/repositories/snapshots/</url>
         </snapshotRepository>
         <repository>
             <id>sonatype-maven-central</id>
-            <url>https://central.sonatype.com/api/v1/publisher/releases/</url>
+            <url>https://central.sonatype.com/repository/maven-releases/</url>
         </repository>
-    </distributionManagement> -->
+    </distributionManagement>
     
 	<build>
 		<defaultGoal>clean install</defaultGoal>
@@ -89,14 +89,14 @@
 					<version>3.0.0-M5</version>
 				</plugin>
  				<!-- Disable default maven-deploy-plugin -->
-				<plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-deploy-plugin</artifactId>
-            <version>3.1.2</version>
-            <configuration>
-                <skip>true</skip>
-            </configuration>
-				</plugin>
+				<!-- <plugin>
+            		<groupId>org.apache.maven.plugins</groupId>
+            		<artifactId>maven-deploy-plugin</artifactId>
+            		<version>3.1.2</version>
+            		<configuration>
+                		<skip>true</skip>
+            		</configuration>
+				</plugin> -->
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-release-plugin</artifactId>
@@ -142,7 +142,7 @@
 					<artifactId>central-publishing-maven-plugin</artifactId>
 					<version>0.8.0</version>
 					<extensions>true</extensions>
-					<executions>
+					<!-- <executions>
         				<execution>
           					<id>publish-to-central</id>
 					        <phase>deploy</phase>
@@ -150,7 +150,7 @@
             					<goal>publish</goal>
           					</goals>
         				</execution>
-      				</executions>					
+      				</executions> -->					
 					<configuration>
 						<publishingServerId>sonatype-maven-central</publishingServerId>
 						<autoPublish>true</autoPublish>
